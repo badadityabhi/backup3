@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Securely back up and access emergency contacts from any device.">
+  <title>Emergency Contact Backup</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="landing-header">
+    <div class="container landing-nav">
+      <a class="brand" href="/"><span class="brand-mark">EC</span><span>Emergency Backup</span></a>
+      <div class="nav-actions">
+        <a class="button button-ghost" href="login.html">Log in</a>
+        <a class="button button-primary" href="demo.html">Open demo</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Your contacts, protected</div>
+          <h1>Access your important contacts from anywhere.</h1>
+          <p class="hero-copy">Back up your phone contacts, connect Google Contacts, and keep emergency contacts ready when a phone is lost, damaged, or replaced.</p>
+          <div class="button-row">
+            <a class="button button-primary" href="signup.html">Create account</a>
+            <a class="button button-secondary" href="demo.html">Open demo dashboard</a>
+          </div>
+        </div>
+        <div class="hero-card" aria-label="Contact backup preview">
+          <div class="contact-preview"><span class="avatar">AM</span><div><strong>Alex Morgan</strong><br><span class="muted">Emergency contact</span></div></div>
+          <div class="contact-preview"><span class="avatar">JR</span><div><strong>Jordan Reed</strong><br><span class="muted">Google contact</span></div></div>
+          <div class="contact-preview"><span class="avatar">SK</span><div><strong>Sam Kim</strong><br><span class="muted">Family</span></div></div>
+        </div>
+      </div>
+    </section>
+    <section id="features" class="feature-section">
+      <div class="container">
+        <div class="eyebrow">Built for emergencies</div>
+        <h2>Keep critical information available.</h2>
+        <div class="feature-grid">
+          <article class="feature"><h3>Private cloud backup</h3><p>Each account has isolated contacts protected by Firebase Authentication and Firestore Security Rules.</p></article>
+          <article class="feature"><h3>Google Contacts sync</h3><p>Connect securely with Google OAuth and synchronize your accessible contacts using the People API.</p></article>
+          <article class="feature"><h3>Emergency actions</h3><p>Call, email, copy, or prepare a message from your marked emergency contacts with one tap.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container">Emergency Contact Backup &middot; Private by design</div></footer>
+</body>
+</html>

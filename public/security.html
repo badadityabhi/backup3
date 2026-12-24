@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Security settings</title><link rel="stylesheet" href="assets/css/styles.css"></head>
+<body data-page="security">
+  <div class="app-layout"><aside id="sidebar" class="sidebar"></aside><main class="main"><header id="topbar" class="topbar"></header><div class="content">
+    <div id="verification-banner" class="banner" hidden>Verify your email to protect account recovery. <button id="resend-verification" class="small-button">Resend email</button></div>
+    <div class="page-heading"><div><div class="eyebrow">Account security</div><h1>Security Settings</h1></div></div>
+    <section class="card"><h2>Change password</h2><form id="password-form" class="form"><div class="field"><label for="currentPassword">Current password</label><input id="currentPassword" name="currentPassword" type="password" autocomplete="current-password" required></div><div class="field"><label for="newPassword">New password</label><input id="newPassword" name="newPassword" type="password" autocomplete="new-password" minlength="6" required></div><button class="button button-primary" type="submit">Change password</button></form></section>
+    <section class="card" style="margin-top:22px"><h2>Delete account</h2><p class="muted">This permanently deletes your account and all backed-up contacts. It cannot be undone.</p><button id="delete-account" class="button button-danger">Delete account permanently</button></section>
+  </div></main></div>
+  <script type="module" src="assets/js/security.js"></script>
+</body>
+</html>

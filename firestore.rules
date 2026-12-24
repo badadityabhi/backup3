@@ -1,0 +1,73 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    function isValidContact() {
+      return request.resource.data.fullName is string
+        && request.resource.data.fullName.size() <= 120
+        && request.resource.data.phoneNumber is string
+        && request.resource.data.phoneNumber.size() <= 80
+        && request.resource.data.emailAddress is string
+        && request.resource.data.emailAddress.size() <= 254
+        && request.resource.data.company is string
+        && request.resource.data.company.size() <= 120
+        && request.resource.data.address is string
+        && request.resource.data.address.size() <= 500
+        && request.resource.data.notes is string
+        && request.resource.data.notes.size() <= 2000
+        && request.resource.data.isFavourite is bool
+        && request.resource.data.isEmergency is bool
+        && request.resource.data.priority in ['low', 'normal', 'high', 'critical'];
+    }
+
+    match /users/{userId} {
+      allow read, create, update: if isOwner(userId);
+      allow delete: if false;
+
+      match /profile/{document=**} {
+        allow read, create, update: if isOwner(userId);
+        allow delete: if false;
+      }
+
+      match /preferences/{document=**} {
+        allow read, create, update: if isOwner(userId);
+        allow delete: if false;
+      }
+
+      match /contacts/{contactId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidContact();
+        allow delete: if isOwner(userId);
+      }
+
+      match /googleConnections/{connectionId} {
+        allow read: if isOwner(userId);
+        allow create, update, delete: if false;
+      }
+
+      match /googleSecrets/{secretId} {
+        allow read, write: if false;
+      }
+    }
+
+    match /googleOAuthStates/{stateId} {
+      allow read, write: if false;
+    }
+
+    match /rateLimits/{document=**} {
+      allow read, write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

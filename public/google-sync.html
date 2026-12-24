@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google sync</title><link rel="stylesheet" href="assets/css/styles.css"></head>
+<body data-page="google">
+  <div class="app-layout"><aside id="sidebar" class="sidebar"></aside><main class="main"><header id="topbar" class="topbar"></header><div class="content">
+    <div id="verification-banner" class="banner" hidden>Verify your email to protect account recovery. <button id="resend-verification" class="small-button">Resend email</button></div>
+    <div class="page-heading"><div><div class="eyebrow">Google People API</div><h1>Google Contacts Sync</h1><p class="muted">Google OAuth is handled securely by the backend. OAuth tokens are never exposed to this page.</p></div></div>
+    <section class="card">
+      <h2>Connection status</h2>
+      <p id="connection-status"><span class="status-dot"></span>Checking...</p>
+      <p id="account-email" class="muted"></p>
+      <p id="last-sync" class="muted"></p>
+      <p id="sync-error" class="muted"></p>
+      <div class="button-row"><button id="connect-google" class="button button-primary">Connect Google Account</button><button id="sync-now" class="button button-secondary" disabled>Sync now</button><button id="disconnect-google" class="button button-ghost" disabled>Disconnect</button></div>
+      <div id="sync-progress" hidden><p id="sync-progress-label">Synchronizing...</p><div class="progress"><span id="sync-progress-bar"></span></div></div>
+    </section>
+  </div></main></div>
+  <script type="module" src="assets/js/google-sync.js"></script>
+</body>
+</html>

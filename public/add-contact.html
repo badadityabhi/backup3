@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Add contact</title><link rel="stylesheet" href="assets/css/styles.css"></head>
+<body data-page="contacts">
+  <div class="app-layout"><aside id="sidebar" class="sidebar"></aside><main class="main"><header id="topbar" class="topbar"></header><div class="content">
+    <div id="verification-banner" class="banner" hidden>Verify your email to protect account recovery. <button id="resend-verification" class="small-button">Resend email</button></div>
+    <div class="page-heading"><div><div class="eyebrow">Manual contact</div><h1 id="form-title">Add Contact</h1></div></div>
+    <form id="contact-form" class="card form form-grid">
+      <div class="field"><label for="fullName">Full name *</label><input id="fullName" name="fullName" maxlength="120" required></div>
+      <div class="field"><label for="phoneNumber">Phone number</label><input id="phoneNumber" name="phoneNumber" type="tel" maxlength="80"></div>
+      <div class="field"><label for="emailAddress">Email address</label><input id="emailAddress" name="emailAddress" type="email" maxlength="254"></div>
+      <div class="field"><label for="company">Company</label><input id="company" name="company" maxlength="120"></div>
+      <div class="field full"><label for="profilePictureUrl">Profile picture URL (optional)</label><input id="profilePictureUrl" name="profilePictureUrl" type="url" maxlength="1000" placeholder="https://..."></div>
+      <div class="field full"><label for="address">Address</label><input id="address" name="address" maxlength="500"></div>
+      <div class="field full"><label for="notes">Notes</label><textarea id="notes" name="notes" maxlength="2000"></textarea></div>
+      <div class="field"><label for="priority">Priority</label><select id="priority" name="priority"><option value="normal">Normal</option><option value="low">Low</option><option value="high">High</option><option value="critical">Critical</option></select></div>
+      <div class="field"><span class="field-label">Flags</span><label class="checkbox"><input id="isFavourite" name="isFavourite" type="checkbox"> Favourite</label><label class="checkbox"><input id="isEmergency" name="isEmergency" type="checkbox"> Emergency contact</label></div>
+      <div class="full button-row"><button class="button button-primary" type="submit">Save contact</button><a class="button button-ghost" href="contacts.html">Cancel</a></div>
+    </form>
+  </div></main></div>
+  <script type="module" src="assets/js/contact-form.js"></script>
+</body>
+</html>

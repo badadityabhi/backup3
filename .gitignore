@@ -1,0 +1,7 @@
+public/firebase-config.json
+.firebaserc
+functions/.env
+functions/node_modules/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log

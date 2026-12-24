@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo Dashboard - Emergency Contact Backup</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">EC</span><span>Emergency Backup</span></a>
+      <nav aria-label="Demo navigation">
+        <a class="nav-link active" href="demo.html">Demo Dashboard</a>
+        <a class="nav-link" href="index.html">Home</a>
+      </nav>
+      <div class="banner" style="margin-top:auto">Demo mode<br><small>Sample data only</small></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div><strong>Demo account</strong><small>Firebase setup not required</small></div>
+      </header>
+      <div class="content">
+        <div class="banner"><strong>Demo mode:</strong> This dashboard uses clearly labeled sample contacts. It does not connect to a real account or store personal data.</div>
+        <div class="page-heading">
+          <div><div class="eyebrow">Demo dashboard</div><h1>Emergency Contact Backup</h1><p class="muted">A preview of the dashboard and emergency contact experience.</p></div>
+          <a class="button button-primary" href="index.html">Back to landing page</a>
+        </div>
+        <section class="stats-grid">
+          <article class="stat-card"><small>Total saved contacts</small><strong>4</strong></article>
+          <article class="stat-card"><small>Emergency contacts</small><strong>2</strong></article>
+          <article class="stat-card"><small>Google contacts</small><strong>3</strong></article>
+          <article class="stat-card"><small>Demo backup status</small><strong>Preview</strong><small>Sample data only</small></article>
+        </section>
+        <section class="card" style="margin-top:22px">
+          <h2>Demo emergency contacts</h2>
+          <div class="toolbar">
+            <input id="demo-search" class="search-input" type="search" placeholder="Search sample contacts by name, phone, email, or company" aria-label="Search demo contacts">
+          </div>
+          <div id="demo-contact-grid" class="contact-grid">
+            <article class="contact-card" data-search="alex morgan sample +1 555 010 1001 alex@example.invalid family">
+              <div class="contact-card-header"><span class="avatar">AM</span><div><h3>Alex Morgan (sample)</h3><small class="muted">Critical priority</small></div></div>
+              <p>Sample phone: +1 555 010 1001</p>
+              <p>Sample email: alex@example.invalid</p>
+              <p>Sample company: Family</p>
+              <div class="contact-actions"><a class="small-button" href="tel:+15550101001">Call demo</a><a class="small-button" href="mailto:alex@example.invalid">Email demo</a></div>
+            </article>
+            <article class="contact-card" data-search="jordan reed sample +1 555 010 1002 jordan@example.invalid sample company">
+              <div class="contact-card-header"><span class="avatar">JR</span><div><h3>Jordan Reed (sample)</h3><small class="muted">High priority</small></div></div>
+              <p>Sample phone: +1 555 010 1002</p>
+              <p>Sample email: jordan@example.invalid</p>
+              <p>Sample company: Sample Company</p>
+              <div class="contact-actions"><a class="small-button" href="tel:+15550101002">Call demo</a><a class="small-button" href="mailto:jordan@example.invalid">Email demo</a></div>
+            </article>
+          </div>
+          <div id="demo-empty" class="empty-state" hidden>No sample contacts match your search.</div>
+        </section>
+        <section class="card" style="margin-top:22px">
+          <h2>Demo features</h2>
+          <div class="feature-grid">
+            <article class="feature"><h3>Contact backup</h3><p>Private per-user storage is included in the full Firebase build.</p></article>
+            <article class="feature"><h3>Google sync</h3><p>OAuth and People API sync are available after Firebase and Google setup.</p></article>
+            <article class="feature"><h3>Emergency actions</h3><p>Call and email links are shown here with sample addresses only.</p></article>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script>
+    const searchInput = document.querySelector("#demo-search");
+    const contactCards = [...document.querySelectorAll("#demo-contact-grid .contact-card")];
+    const emptyState = document.querySelector("#demo-empty");
+
+    searchInput.addEventListener("input", () => {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      contactCards.forEach((card) => {
+        const matches = card.dataset.search.includes(query);
+        card.hidden = !matches;
+        if (matches) visibleCount += 1;
+      });
+
+      emptyState.hidden = visibleCount !== 0;
+    });
+  </script>
+</body>
+</html>

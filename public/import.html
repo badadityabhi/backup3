@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Import contacts</title><link rel="stylesheet" href="assets/css/styles.css"></head>
+<body data-page="import">
+  <div class="app-layout"><aside id="sidebar" class="sidebar"></aside><main class="main"><header id="topbar" class="topbar"></header><div class="content">
+    <div id="verification-banner" class="banner" hidden>Verify your email to protect account recovery. <button id="resend-verification" class="small-button">Resend email</button></div>
+    <div class="page-heading"><div><div class="eyebrow">File upload</div><h1>Import Contacts</h1><p class="muted">Preview VCF or CSV contacts before importing.</p></div></div>
+    <section class="card">
+      <div id="drop-zone" class="drop-zone"><strong>Drop a VCF or CSV file here</strong><p class="muted">or choose a file from your device</p><input id="contact-file" type="file" accept=".vcf,.vcard,.csv,text/vcard,text/csv"></div>
+      <div id="preview-section" hidden><h2>Review contacts</h2><p id="preview-summary" class="muted"></p><div class="table-wrap"><table class="preview-table"><thead><tr><th><input id="select-all" type="checkbox" checked></th><th>Name</th><th>Phone</th><th>Email</th><th>Company</th><th>Duplicate</th></tr></thead><tbody id="preview-body"></tbody></table></div><div class="button-row" style="margin-top:18px"><button id="import-selected" class="button button-primary">Import selected</button></div></div>
+      <div id="import-progress" hidden><p id="progress-label">Importing...</p><div class="progress"><span id="progress-bar"></span></div></div>
+      <div id="import-summary" class="banner" hidden></div>
+    </section>
+  </div></main></div>
+  <script type="module" src="assets/js/import.js"></script>
+</body>
+</html>
