@@ -10,16 +10,21 @@ import {
 
 await initializeShell();
 const user = await requireAuth();
-const { db } = await getFirebase();
+const { auth, db } = await getFirebase();
 const {
   collection,
+  getDocs,
   onSnapshot,
   doc,
   updateDoc,
   deleteDoc,
+  writeBatch,
   serverTimestamp,
 } = await import(
   "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js"
+);
+const { EmailAuthProvider, reauthenticateWithCredential } = await import(
+  "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"
 );
 
 document.querySelector("#resend-verification")?.addEventListener("click", resendVerificationEmail);
@@ -29,11 +34,29 @@ const grid = document.querySelector("#contact-grid");
 const search = document.querySelector("#contact-search");
 const filter = document.querySelector("#contact-filter");
 const sort = document.querySelector("#contact-sort");
+const deleteAllButton = document.querySelector("#delete-all-contacts");
+const contactsRef = collection(db, `users/${user.uid}/contacts`);
 
-onSnapshot(collection(db, `users/${user.uid}/contacts`), (snapshot) => {
+function updateContacts(snapshot) {
   contacts = snapshot.docs.map((item) => ({ id: item.id, ...item.data() }));
   render();
-});
+}
+
+onSnapshot(
+  contactsRef,
+  updateContacts,
+  (error) => {
+    console.error("Could not listen for contacts:", error);
+    showToast("Contacts could not be loaded. Please refresh.", "error");
+  }
+);
+
+getDocs(contactsRef)
+  .then(updateContacts)
+  .catch((error) => {
+    console.error("Could not load contacts:", error);
+    showToast("Contacts could not be loaded. Please refresh.", "error");
+  });
 
 function normalized(value) {
   return String(value || "").toLowerCase();
@@ -129,3 +152,46 @@ grid.addEventListener("click", async (event) => {
 });
 
 [search, filter, sort].forEach((element) => element.addEventListener("input", render));
+
+deleteAllButton.addEventListener("click", async () => {
+  deleteAllButton.disabled = true;
+  try {
+    const snapshot = await getDocs(contactsRef);
+    if (snapshot.empty) {
+      showToast("There are no contacts to delete.");
+      return;
+    }
+
+    const count = snapshot.size;
+    if (!window.confirm(
+      `Delete all ${count} contact${count === 1 ? "" : "s"}? This cannot be undone.`
+    )) {
+      return;
+    }
+
+    const password = window.prompt("Enter your current password to confirm.");
+    if (!password) return;
+    const credential = EmailAuthProvider.credential(user.email, password);
+    await reauthenticateWithCredential(auth.currentUser, credential);
+
+    const documents = snapshot.docs;
+    for (let index = 0; index < documents.length; index += 450) {
+      const batch = writeBatch(db);
+      documents.slice(index, index + 450).forEach((item) => {
+        batch.delete(item.ref);
+      });
+      await batch.commit();
+    }
+    showToast(`${count} contact${count === 1 ? "" : "s"} deleted.`);
+  } catch (error) {
+    console.error("Could not delete all contacts:", error);
+    const message =
+      error?.code === "auth/wrong-password" ||
+      error?.code === "auth/invalid-credential"
+        ? "Current password is incorrect."
+        : "Contacts could not be deleted. Please try again.";
+    showToast(message, "error");
+  } finally {
+    deleteAllButton.disabled = false;
+  }
+});

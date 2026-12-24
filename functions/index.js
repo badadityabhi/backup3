@@ -90,6 +90,30 @@ function requireAuth(request) {
   return request.auth.uid;
 }
 
+exports.resolveUserId = onCall(async (request) => {
+  const userId = String(request.data?.userId || "").trim().toLowerCase();
+  if (!/^[a-z0-9_]{3,30}$/.test(userId)) {
+    throw new HttpsError("invalid-argument", "A valid User ID is required.");
+  }
+
+  const reservation = await db.doc(`userIds/${userId}`).get();
+  if (!reservation.exists) {
+    throw new HttpsError("not-found", "User ID was not found.");
+  }
+
+  const uid = reservation.data()?.uid;
+  if (!uid) {
+    throw new HttpsError("not-found", "User ID was not found.");
+  }
+
+  const user = await getAuth().getUser(uid);
+  if (!user.email) {
+    throw new HttpsError("failed-precondition", "This account has no email.");
+  }
+
+  return { email: user.email };
+});
+
 async function checkRateLimit(uid, action, limit, windowMs) {
   const ref = db.doc(`rateLimits/${uid}_${action}`);
   await db.runTransaction(async (transaction) => {

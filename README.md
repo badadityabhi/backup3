@@ -1,6 +1,6 @@
 # Emergency Contact Backup & Cloud Sync
 
-A responsive Firebase website for securely backing up, searching, and accessing personal contacts from any device. It includes email/password authentication, private per-user Firestore storage, manual contact management, VCF/CSV import, Google People API OAuth sync, emergency contact actions, account deletion, and secure password recovery.
+A responsive Firebase website for securely backing up, searching, and accessing personal contacts from any device. It includes email/password authentication with unique custom User IDs, private per-user Firestore storage, manual contact management, VCF/CSV import, Google People API OAuth sync, emergency contact actions, account deletion, and secure password recovery.
 
 ## Project structure
 
@@ -49,9 +49,9 @@ scripts/setup-config.ps1      Creates public/firebase-config.json
 
 1. **Project structure and UI:** `public/` contains separate responsive HTML/CSS files and reusable JavaScript modules.
 2. **Firebase configuration:** `firebase-config.example.json`, `scripts/setup-config.ps1`, and `firebase.json`.
-3. **Authentication:** `auth.js` implements registration, login, email verification, password reset, persistent browser login, and secure logout.
+3. **Authentication:** `auth.js` implements registration with a unique custom User ID, login with either email or User ID, email verification, password reset, persistent browser login, and secure logout. Existing accounts can set a User ID once from Profile Settings.
 4. **Contact database:** `firestore.rules` isolates every user's contacts. Contacts live at `users/{uid}/contacts/{contactId}`.
-5. **Manual contact management:** `contacts.js` and `contact-form.js` implement search, sort, filters, add/edit/delete, favourites, emergency flags, and priority.
+5. **Manual contact management:** `contacts.js` and `contact-form.js` implement search, sort, filters, add/edit/delete, delete-all confirmation with password reauthentication, favourites, emergency flags, and priority.
 6. **Google OAuth:** `functions/index.js` creates OAuth URLs, validates one-time state, exchanges authorization codes, and stores encrypted tokens in `users/{uid}/googleSecrets/primary`.
 7. **Initial import:** `syncGoogleContacts` performs a full People API connection list on first sync.
 8. **Automatic/manual synchronization:** `scheduledGoogleSync` runs every six hours and uses the same incremental sync logic as Sync Now. Google API does not provide a universally applicable real-time notification mechanism, so the app does not claim instant sync.
@@ -59,6 +59,7 @@ scripts/setup-config.ps1      Creates public/firebase-config.json
 10. **Emergency dashboard:** `dashboard.js` and `emergency.js` show backup statistics and user-initiated call/email/copy/SMS actions.
 11. **Security:** `firestore.rules`, server-side token encryption, rate limiting, auth checks, reauthentication for password/account deletion, and server-only token documents.
 12. **Hosting/deployment:** `firebase.json` serves static files and rewrites `/googleOAuthCallback` to the backend callback.
+13. **User ID login:** `resolveUserId` is an unauthenticated callable function that resolves a reserved User ID to the account email so Firebase Authentication can complete the password login.
 
 ## Prerequisites
 
@@ -186,6 +187,7 @@ users/{uid}/preferences/settings
 users/{uid}/contacts/{contactId}
 users/{uid}/googleConnections/primary
 users/{uid}/googleSecrets/primary              server-only
+userIds/{customUserId}                          uid reservation
 googleOAuthStates/{state}                       server-only
 rateLimits/{uid_action}                         server-only
 ```

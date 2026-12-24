@@ -1,5 +1,29 @@
 import { getFirebase } from "./firebase-config.js";
 
+const THEME_STORAGE_KEY = "emergency-backup-theme";
+
+export function applyTheme(theme) {
+  const resolvedTheme = theme === "dark" ? "dark" : "light";
+  document.documentElement.dataset.theme = resolvedTheme;
+  document.documentElement.style.colorScheme = resolvedTheme;
+  return resolvedTheme;
+}
+
+export function initializeTheme() {
+  const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+  return applyTheme(savedTheme);
+}
+
+function updateThemeToggle(button, theme) {
+  const isDark = theme === "dark";
+  button.textContent = isDark ? "☀️" : "🌙";
+  button.setAttribute(
+    "aria-label",
+    isDark ? "Switch to light theme" : "Switch to dark theme"
+  );
+  button.title = isDark ? "Light theme" : "Dark theme";
+}
+
 export function showToast(message, type = "success") {
   let toast = document.querySelector(".toast");
   if (!toast) {
@@ -73,6 +97,7 @@ export async function requireAuth() {
 }
 
 export async function initializeShell() {
+  initializeTheme();
   const { auth } = await getFirebase();
   const { signOut } = await import(
     "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"
@@ -117,6 +142,7 @@ export async function initializeShell() {
       <strong id="topbar-name">My account</strong>
       <small id="topbar-email"></small>
     </div>
+    <button class="theme-toggle" type="button"></button>
   `;
 
   const user = await requireAuth();
@@ -135,6 +161,15 @@ export async function initializeShell() {
   topbar.querySelector(".menu-button").addEventListener("click", () =>
     document.body.classList.add("nav-open")
   );
+  const themeToggle = topbar.querySelector(".theme-toggle");
+  updateThemeToggle(themeToggle, document.documentElement.dataset.theme);
+  themeToggle.addEventListener("click", () => {
+    const nextTheme =
+      document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(nextTheme);
+    window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    updateThemeToggle(themeToggle, nextTheme);
+  });
   sidebar.querySelector(".logout-button").addEventListener("click", async () => {
     await signOut(auth);
     window.location.replace("login.html");

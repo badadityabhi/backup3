@@ -5,7 +5,7 @@
   <div class="app-layout"><aside id="sidebar" class="sidebar"></aside><main class="main"><header id="topbar" class="topbar"></header><div class="content">
     <div id="verification-banner" class="banner" hidden>Verify your email to protect account recovery. <button id="resend-verification" class="small-button">Resend email</button></div>
     <div class="page-heading"><div><div class="eyebrow">Account</div><h1>Profile Settings</h1></div></div>
-    <form id="profile-form" class="card form form-grid"><div class="field"><label for="displayName">Display name</label><input id="displayName" name="displayName" maxlength="120" required></div><div class="field"><label for="email">Email</label><input id="email" name="email" type="email" readonly></div><div class="full"><button class="button button-primary" type="submit">Save profile</button></div></form>
+    <form id="profile-form" class="card form form-grid"><div class="field"><label for="displayName">Display name</label><input id="displayName" name="displayName" maxlength="120" required></div><div class="field"><label for="userId">User ID</label><input id="userId" name="userId" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="30" pattern="[a-z0-9_]{3,30}" aria-describedby="profile-user-id-help"><small id="profile-user-id-help" class="muted">Set once: 3-30 lowercase letters, numbers, or underscores.</small></div><div class="field"><label for="email">Email</label><input id="email" name="email" type="email" readonly></div><div class="full"><button class="button button-primary" type="submit">Save profile</button></div></form>
   </div></main></div>
   <script type="module" src="assets/js/profile.js"></script>
 </body>

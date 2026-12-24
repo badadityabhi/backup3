@@ -56,8 +56,16 @@ async function loadFile(file) {
     showToast("Choose a VCF, vCard, or CSV file.", "error");
     return;
   }
+  let text;
   try {
-    const text = await file.text();
+    text = await readFileAsText(file);
+  } catch (error) {
+    console.error("Contact file read failed:", error);
+    showToast("The contact file could not be read.", "error");
+    return;
+  }
+
+  try {
     parsedContacts =
       name.endsWith(".csv") ? parseCsv(text) : parseVcard(text);
     if (!parsedContacts.length) {
@@ -67,8 +75,27 @@ async function loadFile(file) {
     await markDuplicates();
     renderPreview();
   } catch (error) {
-    showToast("The contact file could not be read.", "error");
+    console.error("Contact file processing failed:", error);
+    showToast("The contacts could not be checked for duplicates.", "error");
   }
+}
+
+async function readFileAsText(file) {
+  if (typeof file.text === "function") {
+    try {
+      return await file.text();
+    } catch {
+      // Fall back for browsers that expose file.text but cannot read the file.
+    }
+  }
+
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.addEventListener("load", () => resolve(String(reader.result || "")));
+    reader.addEventListener("error", () => reject(reader.error));
+    reader.addEventListener("abort", () => reject(new Error("File reading was aborted.")));
+    reader.readAsText(file);
+  });
 }
 
 function cleanValue(value) {

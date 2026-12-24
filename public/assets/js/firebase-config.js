@@ -18,7 +18,7 @@ export async function getFirebase() {
 
       const [
         { initializeApp },
-        { getAuth, setPersistence, browserLocalPersistence },
+        { getAuth },
         { getFirestore },
         { getFunctions },
       ] = await Promise.all([
@@ -32,7 +32,6 @@ export async function getFirebase() {
       const auth = getAuth(app);
       const db = getFirestore(app);
       const functions = getFunctions(app, "us-central1");
-      await setPersistence(auth, browserLocalPersistence);
       return { app, auth, db, functions };
     })();
   }

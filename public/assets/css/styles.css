@@ -15,6 +15,18 @@
   --radius: 18px;
 }
 
+:root[data-theme="dark"] {
+  --primary: #60a5fa;
+  --primary-dark: #3b82f6;
+  --primary-soft: #172554;
+  --ink: #e5edf7;
+  --muted: #94a3b8;
+  --line: #334155;
+  --surface: #111827;
+  --background: #0b1220;
+  --shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -57,7 +69,7 @@ img {
 }
 
 .landing-header {
-  background: rgba(255, 255, 255, 0.92);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
   border-bottom: 1px solid #e6eef8;
   position: sticky;
   top: 0;
@@ -231,7 +243,7 @@ img.avatar {
 
 .feature-section {
   padding: 70px 0;
-  background: white;
+  background: var(--surface);
 }
 
 .feature-grid,
@@ -278,7 +290,7 @@ img.avatar {
 .auth-card {
   width: min(470px, 100%);
   padding: 34px;
-  background: white;
+  background: var(--surface);
   border: 1px solid #e5edf6;
   border-radius: 22px;
   box-shadow: var(--shadow);
@@ -312,7 +324,7 @@ img.avatar {
   min-height: 46px;
   padding: 10px 13px;
   color: var(--ink);
-  background: white;
+  background: var(--surface);
   border: 1px solid #cbd8e8;
   border-radius: 11px;
   outline: none;
@@ -360,7 +372,7 @@ img.avatar {
   flex-direction: column;
   gap: 22px;
   padding: 24px 18px;
-  background: white;
+  background: var(--surface);
   border-right: 1px solid #e3edf7;
   z-index: 40;
 }
@@ -406,7 +418,7 @@ img.avatar {
   align-items: center;
   gap: 14px;
   padding: 12px 28px;
-  background: rgba(255, 255, 255, 0.94);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
   border-bottom: 1px solid #e3edf7;
   position: sticky;
   top: 0;
@@ -417,6 +429,17 @@ img.avatar {
 .topbar small {
   display: block;
   color: var(--muted);
+}
+
+.theme-toggle {
+  margin-left: auto;
+  min-width: 42px;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--surface);
+  font-size: 1.1rem;
 }
 
 .content {
@@ -447,6 +470,18 @@ img.avatar {
   background: #eff6ff;
 }
 
+:root[data-theme="dark"] .banner {
+  color: var(--ink);
+  background: #172554;
+  border-color: #1d4ed8;
+}
+
+.banner .small-button {
+  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--line);
+}
+
 .banner[hidden] {
   display: none;
 }
@@ -457,7 +492,7 @@ img.avatar {
 
 .stat-card {
   padding: 21px;
-  background: white;
+  background: var(--surface);
   border: 1px solid #e3edf7;
   border-radius: 16px;
 }
@@ -499,7 +534,7 @@ img.avatar {
 .contact-card {
   position: relative;
   padding: 18px;
-  background: white;
+  background: var(--surface);
   border: 1px solid #e3edf7;
   border-radius: 15px;
   transition: 180ms ease;
@@ -544,7 +579,7 @@ img.avatar {
   border-radius: 10px;
   padding: 7px 11px;
   color: var(--ink);
-  background: white;
+  background: var(--surface);
   font-weight: 650;
 }
 
@@ -565,7 +600,7 @@ img.avatar {
   padding: 50px 20px;
   text-align: center;
   color: var(--muted);
-  background: white;
+  background: var(--surface);
   border: 1px dashed #cbd8e8;
   border-radius: 16px;
 }
@@ -590,7 +625,7 @@ img.avatar {
 
 .preview-table th {
   color: var(--muted);
-  background: #f8fbff;
+  background: var(--background);
 }
 
 .drop-zone {
@@ -598,7 +633,7 @@ img.avatar {
   text-align: center;
   border: 2px dashed #bfdbfe;
   border-radius: 16px;
-  background: #f8fbff;
+  background: var(--background);
 }
 
 .drop-zone.dragging {
@@ -627,8 +662,8 @@ img.avatar {
   bottom: 22px;
   max-width: min(380px, calc(100% - 44px));
   padding: 13px 17px;
-  color: white;
-  background: var(--ink);
+  color: #ffffff;
+  background: #0f172a;
   border-radius: 12px;
   box-shadow: 0 16px 40px rgba(15, 23, 42, 0.22);
   opacity: 0;
@@ -636,6 +671,10 @@ img.avatar {
   pointer-events: none;
   transition: 180ms ease;
   z-index: 100;
+}
+
+:root[data-theme="dark"] .toast {
+  background: #0f172a;
 }
 
 .toast.is-visible {
@@ -650,7 +689,7 @@ img.avatar {
 .footer {
   padding: 30px 0;
   color: var(--muted);
-  background: white;
+  background: var(--surface);
   border-top: 1px solid #e5edf6;
 }
 

@@ -8,6 +8,7 @@
     <p class="muted">Use a strong password and verify your email to secure your backup.</p>
     <form id="signup-form" class="form">
       <div class="field"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required maxlength="120"></div>
+      <div class="field"><label for="userId">User ID</label><input id="userId" name="userId" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="30" pattern="[a-z0-9_]{3,30}" aria-describedby="user-id-help"><small id="user-id-help" class="muted">3-30 lowercase letters, numbers, or underscores. This ID must be unique.</small></div>
       <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="6" required></div>
       <button class="button button-primary" type="submit">Create account</button>

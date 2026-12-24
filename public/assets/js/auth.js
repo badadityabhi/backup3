@@ -1,5 +1,7 @@
 import { getFirebase } from "./firebase-config.js";
-import { showToast } from "./app.js";
+import { initializeTheme, showToast } from "./app.js";
+
+initializeTheme();
 
 const {
   createUserWithEmailAndPassword,
@@ -7,6 +9,7 @@ const {
   sendPasswordResetEmail,
   sendEmailVerification,
   updateProfile,
+  deleteUser,
   verifyPasswordResetCode,
   confirmPasswordReset,
   applyActionCode,
@@ -14,36 +17,73 @@ const {
   import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
 ]).then(([module]) => module);
 
-const { doc, setDoc, serverTimestamp } = await import(
+const { doc, runTransaction, serverTimestamp } = await import(
   "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js"
+);
+const { httpsCallable } = await import(
+  "https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js"
 );
 
 async function handleSignup(form) {
   const { auth, db } = await getFirebase();
   const name = form.elements.name.value.trim();
+  const userId = form.elements.userId.value.trim().toLowerCase();
   const email = form.elements.email.value.trim();
   const password = form.elements.password.value;
   const submit = form.querySelector("[type=submit]");
+  if (!/^[a-z0-9_]{3,30}$/.test(userId)) {
+    showToast("Use 3-30 lowercase letters, numbers, or underscores for the User ID.", "error");
+    return;
+  }
+
   submit.disabled = true;
+  let credential;
+  let reservationCreated = false;
   try {
-    const credential = await createUserWithEmailAndPassword(auth, email, password);
+    credential = await createUserWithEmailAndPassword(auth, email, password);
     await updateProfile(credential.user, { displayName: name });
-    await setDoc(doc(db, `users/${credential.user.uid}/profile/info`), {
-      displayName: name,
-      email,
-      createdAt: serverTimestamp(),
-      updatedAt: serverTimestamp(),
+    const userIdRef = doc(db, `userIds/${userId}`);
+    const profileRef = doc(db, `users/${credential.user.uid}/profile/info`);
+    const preferencesRef = doc(db, `users/${credential.user.uid}/preferences/settings`);
+
+    await runTransaction(db, async (transaction) => {
+      const reservation = await transaction.get(userIdRef);
+      if (reservation.exists()) {
+        const error = new Error("User ID is already in use.");
+        error.code = "user-id/already-in-use";
+        throw error;
+      }
+
+      transaction.set(userIdRef, {
+        uid: credential.user.uid,
+        createdAt: serverTimestamp(),
+      });
+      transaction.set(profileRef, {
+        displayName: name,
+        userId,
+        email,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+      transaction.set(preferencesRef, {
+        theme: "light",
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
     });
-    await setDoc(doc(db, `users/${credential.user.uid}/preferences/settings`), {
-      theme: "light",
-      createdAt: serverTimestamp(),
-      updatedAt: serverTimestamp(),
-    });
+    reservationCreated = true;
     await sendEmailVerification(credential.user, {
       url: new URL("verify-email.html", window.location.href).href,
     });
     window.location.replace("dashboard.html");
   } catch (error) {
+    if (credential && !reservationCreated) {
+      try {
+        await deleteUser(credential.user);
+      } catch {
+        showToast("Account cleanup failed. Please contact support.", "error");
+      }
+    }
     showToast(authError(error), "error");
   } finally {
     submit.disabled = false;
@@ -51,12 +91,24 @@ async function handleSignup(form) {
 }
 
 async function handleLogin(form) {
-  const { auth } = await getFirebase();
-  const email = form.elements.email.value.trim();
+  const { auth, functions } = await getFirebase();
+  const identifier = form.elements.email.value.trim();
   const password = form.elements.password.value;
   const submit = form.querySelector("[type=submit]");
   submit.disabled = true;
   try {
+    let email = identifier;
+    if (!identifier.includes("@")) {
+      const userId = identifier.toLowerCase();
+      if (!/^[a-z0-9_]{3,30}$/.test(userId)) {
+        const error = new Error("User ID was not found.");
+        error.code = "user-id/not-found";
+        throw error;
+      }
+      const resolveUserId = httpsCallable(functions, "resolveUserId");
+      const result = await resolveUserId({ userId });
+      email = result.data.email;
+    }
     await signInWithEmailAndPassword(auth, email, password);
     window.location.replace("dashboard.html");
   } catch (error) {
@@ -93,6 +145,10 @@ function authError(error) {
       "Firebase Authentication is not configured. Enable Email/Password in Firebase Console.",
     "auth/operation-not-allowed":
       "Email/Password sign-in is disabled. Enable it in Firebase Console.",
+    "user-id/already-in-use": "That User ID is already in use.",
+    "user-id/not-found": "No account was found for that User ID.",
+    "functions/not-found": "No account was found for that User ID.",
+    "functions/invalid-argument": "Enter a valid email address or User ID.",
   };
   return messages[code] || "Authentication failed. Please try again.";
 }

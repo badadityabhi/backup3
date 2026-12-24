@@ -28,6 +28,15 @@ service cloud.firestore {
         && request.resource.data.priority in ['low', 'normal', 'high', 'critical'];
     }
 
+    match /userIds/{customUserId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && customUserId.matches('^[a-z0-9_]{3,30}$')
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.createdAt is timestamp;
+      allow update, delete: if false;
+    }
+
     match /users/{userId} {
       allow read, create, update: if isOwner(userId);
       allow delete: if false;

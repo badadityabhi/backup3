@@ -80,7 +80,13 @@ form.addEventListener("submit", async (event) => {
     showToast("Contact saved.");
     window.setTimeout(() => window.location.replace("contacts.html"), 600);
   } catch (error) {
-    showToast("The contact could not be saved.", "error");
+    console.error("Contact save failed:", error);
+    const detail = error?.code
+      ? ` (${error.code})`
+      : error?.message
+        ? ` (${error.message})`
+        : "";
+    showToast(`The contact could not be saved${detail}.`, "error");
   } finally {
     submit.disabled = false;
   }
